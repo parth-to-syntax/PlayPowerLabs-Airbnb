@@ -1,0 +1,1822 @@
+--------------------------------------------------
+PROMPT 01
+--------------------------------------------------
+
+We are building a desktop-only React frontend for a take-home assessment that
+requires an original, high-fidelity recreation of this reference:
+
+https://airbnb-clone-umber-two.vercel.app
+
+The required experiences are:
+1. Listing Page
+2. Photo Tour
+3. Lightbox / Photo Viewer
+
+TECH STACK
+- React + Vite
+- JavaScript / JSX, NOT TypeScript
+- Plain CSS initially
+- No backend, database, authentication, Redux, or unnecessary dependencies
+
+The assessment prioritizes visual fidelity, behavioral parity, accessibility,
+animations/transitions, and an AI-assisted development workflow.
+
+REFERENCE POLICY
+Treat the reference as a black-box visual/behavioral specification.
+We may inspect the rendered page with Chrome DevTools to measure dimensions,
+styles, assets, accessibility attributes, and interactions.
+
+DO NOT copy or lift:
+- source code
+- React components
+- CSS files
+- JavaScript bundles
+- generated class names
+- internal application logic
+
+Implement the application independently from our observations.
+
+PROJECT STRUCTURE
+Create a clean structure along these lines:
+
+src/
+  components/
+  pages/
+  data/
+  hooks/
+  utils/
+  App.jsx
+  main.jsx
+  index.css
+
+public/
+  images/
+
+docs/
+  reference-spec.md
+
+prompts/
+  development-prompts.md
+
+Keep components focused and reusable. Separate property/photo data from UI
+components so the same photo data can be used by the Listing Page, Photo Tour,
+and Lightbox.
+
+ARCHITECTURE
+The application should conceptually support:
+
+Listing Page
+    ↓
+Photo Tour
+    ↓
+Lightbox
+
+The Lightbox should maintain the selected photo/index and later support
+previous/next navigation and keyboard controls.
+
+Do not add routing or state-management libraries unless they are genuinely
+needed.
+
+DEVELOPMENT APPROACH
+We will build incrementally rather than generating the entire application at
+once:
+
+1. Project setup
+2. Listing Page
+3. Photo Tour
+4. Lightbox
+5. Accessibility and keyboard navigation
+6. Hover states and animations
+7. Visual QA against the reference
+8. Final cleanup/documentation
+
+CURRENT TASK — SCAFFOLD ONLY
+
+For this task:
+
+1. Initialize the React/Vite JavaScript project if necessary.
+2. Create the directory structure above.
+3. Create `public/images/`.
+4. Create an initial `docs/reference-spec.md` for measured reference
+   observations.
+5. Create `prompts/development-prompts.md`.
+6. Make the application run successfully with a minimal App.jsx.
+7. Do NOT implement the Airbnb UI yet.
+8. Do NOT invent placeholder designs or interactions.
+9. Do NOT install unnecessary packages.
+
+After completion, report:
+- project structure
+- dependencies installed
+- commands to run the app
+- any assumptions made
+
+Stop after scaffolding and wait for the next task.
+
+--------------------------------------------------
+PROMPT 02
+--------------------------------------------------
+
+Now implement the desktop Listing Page based on the reverse-engineered reference
+and the requirements documented in `docs/reference-spec.md`.
+
+REFERENCE:
+https://airbnb-clone-umber-two.vercel.app
+
+IMPORTANT:
+Treat the reference as a black-box visual specification. Do not copy its source
+code, CSS, generated class names, React components, or JavaScript implementation.
+Write our own React/CSS implementation based on observed behavior and measurements.
+
+GOAL:
+Recreate the visible Listing Page as accurately as possible at a 1440 × 900
+desktop viewport.
+
+REFERENCE MEASUREMENTS ALREADY OBSERVED:
+- Main content width: 1120px
+- Gallery width: 1120px
+- Gallery height: 494px
+- Hero image: 560 × 494px
+- Secondary gallery images: approximately 273 × 242px
+- Gallery gap: 8px
+- Gallery border radius: 12px
+
+TYPOGRAPHY:
+Use this observed font stack:
+
+"Airbnb Cereal VF", Circular, -apple-system, "system-ui", Roboto,
+"Helvetica Neue", sans-serif
+
+Observed sizes:
+- Property heading: 26px
+- Property subheading: 22px
+- Smaller informational/tag text: 16px
+- Pricing text: 22px
+
+Do not apply these sizes globally. Use them only where they match the
+corresponding reference elements.
+
+PAGE STRUCTURE:
+Implement the Listing Page with clearly separated components where appropriate,
+including:
+
+- Header / navigation
+- Search bar
+- Property heading section
+- Share button
+- Save button
+- Hero photo gallery
+- Property information/content
+- Booking card/sidebar
+- Remaining visible property sections required by the reference
+
+Use semantic HTML and accessible interactive elements.
+
+HEADER:
+Recreate the observed Airbnb-style header including:
+- logo
+- search control
+- location/search option
+- date option
+- guest option
+- search button
+- host/navigation controls
+
+The search control has a subtle shadow/visual change on hover. Keep the effect
+close to the reference rather than using exaggerated shadows.
+
+PROPERTY HEADER:
+Recreate:
+- exact observed property title
+- Share control
+- Save control
+- spacing and alignment
+
+Use real `<button
+<truncated 1473 bytes>
+neric Airbnb styling based on memory. Use the reference and
+`reference-spec.md` as the source of truth.
+
+RESPONSIVENESS:
+Desktop is the required target. Do not spend development time implementing a
+mobile layout.
+
+ACCESSIBILITY:
+Use semantic HTML and ensure:
+- buttons are keyboard-focusable
+- images have meaningful alt text
+- interactive gallery images are accessible
+- visible focus states are not removed
+- heading hierarchy is sensible
+
+CODE QUALITY:
+- Keep components reasonably small and focused.
+- Keep property/photo data in `src/data/`.
+- Do not duplicate photo metadata across components.
+- Avoid unnecessary dependencies.
+- Avoid giant App.jsx files.
+- Do not modify unrelated configuration.
+- Keep CSS readable and maintainable.
+
+VISUAL VALIDATION:
+After implementation, run the application and inspect it at 1440 × 900.
+
+Compare our Listing Page against the reference and fix obvious discrepancies
+in:
+- overall width
+- gallery dimensions
+- spacing
+- typography
+- image cropping
+- alignment
+- buttons
+- shadows
+- borders
+- colors
+
+Do not move on to Photo Tour or Lightbox.
+
+FINAL RESPONSE:
+After completing the task, report:
+1. Components created/modified
+2. Data files created/modified
+3. CSS files created/modified
+4. Any dependencies added
+5. Any assumptions made
+6. Any known visual differences that still need refinement
+
+--------------------------------------------------
+PROMPT 03
+--------------------------------------------------
+
+MASTER PROMPT 03 — PHOTO TOUR, LIGHTBOX & INTERACTION POLISH
+
+Continue from the existing Listing Page implementation. Now implement the remaining
+required experiences from the reference:
+
+1. Photo Tour
+2. Lightbox / Photo Viewer
+3. Keyboard navigation and accessibility
+4. Hover states, transitions and interaction polish
+
+IMPORTANT:
+Continue using our own React/CSS implementation. Do not copy source code, CSS,
+components, generated class names, or JavaScript from the reference.
+
+--------------------------------------------------
+PHOTO TOUR
+--------------------------------------------------
+
+Clicking either:
+- the hero image
+- "Show all photos"
+
+must open the Photo Tour.
+
+Recreate the observed Photo Tour layout, spacing, typography, thumbnails and
+navigation from the reference.
+
+The observed thumbnail size is approximately:
+111.5 × 105px
+
+The Photo Tour should:
+- display the complete photo collection
+- preserve the correct photo ordering
+- show photo titles/categories where present
+- allow every gallery photo to be selected
+- provide the appropriate back/close behavior
+- preserve accessibility and keyboard navigation
+
+--------------------------------------------------
+LIGHTBOX
+--------------------------------------------------
+
+Clicking a photo inside the Photo Tour should open the Lightbox.
+
+The Lightbox must:
+- display the selected image prominently
+- provide previous and next controls
+- preserve the current photo index
+- allow navigation through all photos
+- provide the correct close behavior
+- visually match the reference overlay, positioning and spacing
+
+Keyboard behavior:
+- Left Arrow → previous photo
+- Right Arrow → next photo
+- Escape → close Lightbox
+
+When closing the Lightbox, return to the Photo Tour with the correct state.
+
+--------------------------------------------------
+ACCESSIBILITY
+--------------------------------------------------
+
+Use semantic HTML and accessible controls.
+
+Ensure:
+- buttons are keyboard-focusable
+- images have meaningful alt text
+- Photo Tour and Lightbo
+<truncated 777 bytes>
+ excessive
+shadows, scaling or dramatic animations.
+
+--------------------------------------------------
+VISUAL QA
+--------------------------------------------------
+
+Test the application at 1440 × 900.
+
+Compare:
+REFERENCE → OUR IMPLEMENTATION
+
+Check:
+- dimensions
+- spacing
+- typography
+- image cropping
+- alignment
+- borders/radius
+- shadows
+- overlay positioning
+- navigation controls
+- animations
+
+Fix obvious discrepancies before finishing.
+
+Do not redesign the reference or add functionality that is not required.
+
+--------------------------------------------------
+CODE QUALITY
+--------------------------------------------------
+
+Keep PhotoTour and Lightbox reasonably isolated as reusable components.
+
+Keep photo data centralized in `src/data/`.
+
+Avoid unnecessary dependencies and do not introduce a backend.
+
+Update `docs/reference-spec.md` with any newly verified behavior or measurements.
+
+Update `prompts/development-prompts.md` with this prompt.
+
+At the end, report:
+1. Components created/modified
+2. Interaction behavior implemented
+3. Accessibility behavior implemented
+4. Any dependencies added
+5. Remaining visual differences, if any
+
+Do not add unrelated features.
+
+--------------------------------------------------
+PROMPT 04
+--------------------------------------------------
+
+MASTER PROMPT 04 — FINAL QA, PRODUCTION POLISH & SUBMISSION
+
+The core application is now implemented. Perform the final engineering and
+submission pass without changing the intended design or adding unnecessary
+features.
+
+1. VISUAL QA
+Compare the implementation against the reference at 1440 × 900.
+
+Check and correct:
+- layout and container widths
+- spacing and alignment
+- typography
+- colors
+- image dimensions/cropping
+- borders and border-radius
+- shadows
+- buttons and icons
+- Photo Tour layout
+- Lightbox positioning
+- overlays
+- hover/active states
+- transitions and animations
+
+Prioritize visible differences over code refactoring.
+
+2. INTERACTION QA
+Verify the complete flow:
+
+Listing → Hero/Show All Photos → Photo Tour
+Photo Tour → Photo → Lightbox
+Lightbox → Previous/Next
+Lightbox → Close → Photo Tour
+Photo Tour → Back → Listing
+
+Verify:
+- no broken states
+- correct selected photo after navigation
+- first/last photo behavior
+- Escape behavior
+- browser refresh does not produce errors
+- no console errors
+
+3. ACCESSIBILITY QA
+Test using keyboard only.
+
+Verify:
+- Tab / Shift+Tab navigation
+- Enter / Space on buttons
+- Left/Right arrows in Lightbox
+- Escape to close
+- visible focus states
+- meaningful image alt text
+- semantic buttons and headings
+- appropriate dialog accessibility
+
+Fix accessibility issues without changing the visual design unnecessarily.
+
+4. CODE QUALITY
+Review the project for:
+- duplicated code
+- unnecessary dependencies
+- giant components
+- unused imports/files
+- hardcoded repeated data
+- console.log/debug code
+- broken or dead CSS
+- inconsistent naming
+
+Keep the implementation simple and understandable.
+
+Do not introduce TypeScript, a backend, database, Redux, or unnecessary
+libraries.
+
+5. PERFORMANCE
+Optimize obvious issues:
+- avoid unnecessary re-renders
+- use appropriate image loading behavior
+- avoid unnecessarily large assets where possible
+- ensure animations remain smooth
+- ensure the page loads without obvious delays
+
+Do not sacrifice visual fidelit
+<truncated 1327 bytes>
+istinguish the production-scale architecture from the small
+frontend-only assessment implementation.
+
+Keep the diagram understandable rather than excessively detailed.
+
+Export it as PNG or PDF and place it under:
+
+architecture/
+
+9. FINAL VERIFICATION
+Run the production build.
+
+Verify:
+- build succeeds
+- no compilation errors
+- no obvious console errors
+- all required files are present
+- application starts correctly
+- Listing Page works
+- Photo Tour works
+- Lightbox works
+- keyboard navigation works
+
+Do not make unrelated changes after the final verification.
+
+10. FINAL SUBMISSION STRUCTURE
+
+Prepare the project so it can be submitted as a ZIP containing:
+
+- source code
+- architecture diagram
+- README.md
+- reference specification
+- AI prompts
+- agent/skill configuration files
+- package configuration
+
+Do NOT push the project to a public GitHub repository.
+
+At the end, provide a concise final report containing:
+- completed features
+- final project structure
+- build status
+- tests/verification performed
+- remaining known limitations
+- files included for submission
+
+The goal of this final pass is a clean, complete, defensible submission —
+not additional features.
+
+--------------------------------------------------
+PROMPT 05
+--------------------------------------------------
+
+Continue from the existing implementation. Do not rebuild or redesign working
+features. Use the provided reference screenshots as the visual source of truth.
+
+1. HERO GALLERY + HOVER BEHAVIOR
+Match the reference hero/gallery layout precisely.
+
+- Keep the existing hero image proportions and gallery structure.
+- Clicking the large hero image must open the Photo Tour/Lightbox flow already
+  implemented.
+- On hover over any gallery image, slightly darken the image using a subtle
+  overlay.
+- Do NOT zoom, scale, or enlarge the image on hover.
+- The image must remain exactly the same size and position.
+- Apply the same subtle darkening behavior to images inside Photo Tour where
+  appropriate.
+- Keep the existing Lightbox behavior unchanged except for the visual polish.
+- Do not introduce image zoom animations anywhere.
+
+2. HERO SECTION SCALE
+The current page looks significantly smaller and more compressed than the
+reference.
+
+Adjust the main listing page to match the reference at approximately 1440×900:
+- increase the main content width
+- match the reference left/right page gutters
+- match heading, metadata and body typography scale
+- match vertical spacing between sections
+- match gallery dimensions and gaps
+- match the width and position of the booking card
+- do NOT simply apply a global CSS scale
+
+Use the reference screenshot as the source of truth for proportions.
+
+3. STICKY NAVIGATION
+Implement the listing navigation shown in the reference.
+
+When the user scrolls down:
+- the Photos / Amenities / Reviews / Location navigation remains fixed near
+  the top
+- the price + rating + Reserve area appears on the right as in the reference
+- maintain the same height, spacing, border and shadow behavior
+- the navigation should not cover page content
+- clicking a navigation item should scroll to the corresponding section
+- the active section should be visually indicated
+
+4. BOOKING CARD
+Make the right-side booking/price card sticky while scrolling through the
+main listing content, matching the reference.
+
+- Keep the card within its column.
+- It must not overlap the footer.
+- It should stop naturally before the bottom of the page.
+- Preserve the existing booking UI and styling.
+- Match the reference card width, spacing, border-radius, shadow and typography.
+
+5. "WHERE YOU'LL SLEEP" + AMENITIES
+Below the listing description/host information, implement the next sections
+to match the reference:
+
+- "Where you'll sleep"
+- bedroom/living-room image cards
+- image dimensions and spacing
+- titles and small descriptions
+- divider
+- "What this place offers"
+- two-column amenities layout
+- appropriate icons
+- "Show all amenities" button
+
+Use the reference screenshots for spacing and proportions.
+
+Do not add unnecessary functionality. Existing working Photo Tour,
+Lightbox and gallery interactions must remain intact.
+
+After implementation, check the page at 1440×900 and correct obvious visual
+differences before finishing.
+
+--------------------------------------------------
+PROMPT 06
+--------------------------------------------------
+
+Continue from the current implementation and complete the remaining lower
+sections of the listing page using the provided reference screenshots.
+
+1. CALENDAR / AVAILABILITY
+Implement the calendar section shown after Amenities.
+
+Match:
+- section heading and selected date range
+- two-month calendar layout
+- month navigation
+- weekday alignment
+- selected check-in/check-out dates
+- highlighted date range
+- disabled dates
+- "Clear dates" behavior
+- right-side sticky booking card
+
+Keep the styling close to the reference and make the calendar functional
+enough for the existing demo.
+
+2. RATING / REVIEWS SUMMARY
+Below the calendar, reproduce the rating section from the reference.
+
+Include:
+- large overall rating
+- Guest favourite presentation
+- supporting text
+- rating breakdown
+- category ratings
+- review category chips
+- review cards in the same multi-column structure
+- reviewer avatar/name/date/rating
+- review text
+- "Show more" where visible
+
+Match the reference's width, spacing, typography and divider placement.
+
+3. LOCATION / MAP
+Below the reviews, add the location section.
+
+Include:
+- "Where you'll be"
+- location text
+- large map-style visual matching the reference
+- search control
+- zoom controls
+- central property marker
+- surrounding map styling
+- "Exact location will be provided after booking."
+- neighbourhood highlights and "Show more"
+
+A static/demo map is fine. Do not add an external maps API unless already
+present.
+
+4. MEET YOUR HOST
+After Location, implement the host section shown in the reference.
+
+Include:
+- "Meet your host"
+- host profile card
+- host image/logo
+- reviews
+- rating
+- years hosting
+- host details
+- co-host grid/list with avatars and names
+- response rate
+- response time
+- Message host button
+- safety/payment information
+
+Match the reference layout rather than creating a generic profile section.
+
+5. FOOTER + FINAL POLISH
+After the host section, create the footer shown in the reference.
+
+Include the visible footer categories/options and appropriate spacing.
+These footer links do not need to be functional.
+
+Finally:
+- ensure the entire page flows correctly from Hero → Amenities →
+  Calendar → Rating → Reviews → Location → Host → Footer
+- preserve the sticky navigation and booking card behavior
+- ensure the booking card stops before the footer
+- ensure no horizontal overflow
+- ensure no unexpected zoom/scale animations on images
+- keep image hover behavior as subtle darkening only
+- verify keyboard navigation still works
+- verify there are no console errors
+
+Do not redesign previously completed sections. Prioritize matching the supplied
+reference screenshots over adding new functionality.
+
+--------------------------------------------------
+PROMPT 07
+--------------------------------------------------
+
+Continue from the current implementation. Use the newly provided screenshots
+as the visual source of truth. Do not rebuild working functionality.
+
+1. BOOKING / PRICE CARD
+Fix the booking card to match the reference screenshot.
+
+- Keep the price card visible in its normal position on the listing page.
+- When scrolling, the compact price/rating/Reserve version should appear in
+  the sticky navigation, while the full booking card remains in its original
+  column when appropriate.
+- Do NOT replace the original card with the navbar version.
+- Match the reference card's width, padding, typography, borders, radius,
+  shadow and spacing.
+- Include the check-in/check-out fields, guests, cancellation message,
+  Reserve button and "You won't be charged yet".
+- When the booking details are expanded/appropriate, show the price breakdown:
+  nightly price × nights, cleaning fee, service fee and total before taxes.
+- Keep the card aligned with the main content and prevent it from overlapping
+  the footer.
+
+2. PHOTO TOUR / LIGHTBOX
+When the user clicks "Show all photos" OR any image in the main gallery:
+
+- Open the full Photo Tour view shown in the reference.
+- Display the horizontal photo/category strip at the top.
+- Display the selected room/category heading and description.
+- Show the large image gallery with supporting images below.
+- Allow selecting different photos/categories.
+- Preserve the existing images and data.
+- Add a subtle dark overlay on image hover only.
+- NEVER zoom, scale, enlarge or move images on hover.
+- Keep transitions subtle and production-quality.
+
+3. LISTING DESCRIPTION / SHOW MORE
+Improve the listing description section.
+
+- Use fixed, intentional listing text rather than randomly changing/generated
+  text.
+- Initially show the same truncated amount of text as the reference.
+- Make "Show more" clickable.
+- Clicking it should expand the complete fixed description.
+- Provide "Show less" or equivalent to collapse it again.
+- The expansion should not break the page layout or sticky booking c
+<truncated 490 bytes>
+Do not make the entire UI artificially huge; match the reference proportions.
+
+5. RATING / GUEST FAVOURITE SECTION
+Rework the rating section to match the reference.
+
+- Large centered overall rating presentation where shown.
+- Guest favourite heading and supporting text.
+- Rating/review count.
+- Category ratings such as Cleanliness, Accuracy, Check-in,
+  Communication, Location and Value.
+- Use horizontal rating bars where shown in the reference.
+- Match the two-column category arrangement and spacing.
+- Match the review preview cards below it.
+- Keep the section width consistent with the main listing content.
+- Do not invent additional rating categories or unnecessary UI.
+
+6. VISUAL CONSISTENCY
+Across all these sections:
+- Match the screenshots for spacing, proportions, typography and alignment.
+- Keep the existing Airbnb-style visual language.
+- Do not introduce hover zoom effects.
+- Images should only darken slightly on hover.
+- Preserve existing functionality and routing.
+- Avoid unnecessary dependencies or rewrites.
+- Check at desktop resolution around 1440px wide and fix obvious alignment or
+  overflow issues before finishing.
+
+--------------------------------------------------
+PROMPT 08
+--------------------------------------------------
+
+Continue from the current implementation and use the latest reference
+screenshots as the exact visual/layout target. Do not rewrite working
+functionality.
+
+1. DESKTOP LAYOUT / SCALE
+The current site looks noticeably smaller and more compressed than the
+reference at a 1440×900 desktop viewport.
+
+Fix the actual layout proportions instead of using transform/zoom.
+
+Use a wide centered content container and reproduce the reference's
+two-column structure:
+- main content around 1100px wide in the relevant section
+- booking/right column around 320–370px
+- correct gap between main content and booking column
+- maintain consistent left/right margins
+- do not make the entire page artificially oversized
+- use responsive CSS so the proportions remain correct at different desktop
+  widths.
+
+2. STICKY NAVBAR + BOOKING CARD
+Match the reference behavior:
+- normal navbar at the top
+- after scrolling, the section navbar becomes sticky
+- sticky navbar contains the price, rating/review count and Reserve button
+- the full booking card remains visible in the right column while its section
+  is relevant
+- once the user reaches the Reviews section, the booking card should stop
+  being sticky and remain above/finish naturally rather than covering Reviews.
+
+Target visual proportions from the reference:
+- sticky navbar height ≈ 143px in the supplied screenshot context
+- price/booking column ≈ 322px wide
+- right booking area should not overlap content.
+
+3. RATING SECTION
+Recreate the reference proportions:
+- Guest Favourite / rating banner approximately 1100 × 143
+- rating summary/category section approximately 1100 × 130
+- overall rating block approximately 163 × 130
+- individual category blocks approximately 102 × 130
+- category SVG/icons approximately 32 × 32
+- rating number bold, approximately 25px
+- supporting labels approximately 14px
+- preserve the existing data but match the reference spacing and alignment.
+
+4. REVIEW TAGS + REVIEWS
+- category/tag pills such as Condition, Hospitality, Cleanliness, Amenities,
+<truncated 604 bytes>
+ the reference proportions rather than the current compressed version:
+- main booking card approximately 322px wide
+- internal booking/date fields, Reserve button, price breakdown and spacing
+  should match the reference
+- when the expanded price breakdown is shown, maintain the reference's
+  compact vertical spacing.
+- Do not make the card unnecessarily tall.
+
+7. IMPORTANT RESPONSIVE RULE
+These dimensions are reference measurements from a 1440×900 desktop screenshot,
+not absolute values that must be hardcoded everywhere.
+
+Prefer:
+- max-width containers
+- CSS grid/flex
+- percentage/fr units
+- controlled fixed width for the booking column
+- responsive gaps/padding
+- appropriate breakpoints.
+
+Do NOT use browser/page scaling, transform: scale(), or arbitrary zoom to make
+the site appear larger.
+
+The goal is to make the current implementation visually match the reference
+at 1440×900 while remaining responsive and production-ready.
+
+After implementation, check the page at approximately 1440×900 and correct:
+container width, column proportions, vertical spacing, sticky behavior,
+booking-card position, rating dimensions, review widths and image sizes.
+
+--------------------------------------------------
+PROMPT 09
+--------------------------------------------------
+
+there is alot of spce to left and right
+remove that and make site respnsive for longer website respectively 
+
+also check reference for photo tour when i click on show all photos and or any image in gallery 
+
+3rd attachment shows how photo tour should look
+and ur ligthbox looks like how it should be , but it should be after clickin gin photo in photo tour 
+gallery -> photo tour -> lightbox
+
+
+4th attachment shows how room wise scroll should be 
+make sure how the website should scale out 
+
+5th attachment the sticky scroll should be till review section but this attahcment shows how it goes till the end of the pag e
+
+6th attachment shows how it looks
+
+1120 and 480 should eb size of map
+352 x 186 in things to say
+
+it should be in 3x1
+
+208 x 208 should be the card section
+ 
+more stays nearby
+
+--------------------------------------------------
+PROMPT 10
+--------------------------------------------------
+
+what is this whole photo tour section out side , it hsould be inside when i click on gallery photo or show all photo button
+
+
+remove the whole scrollable thing from home page 
+
+
+3rd ttachment shows what are the contents in home page till review, it is pretty zoom out image , i dont want those dimension
+https://airbnb-clone-umber-two.vercel.app/assets/images/ui/laurel-right.png
+
+https://airbnb-clone-umber-two.vercel.app/assets/images/ui/laurel-left.png
+
+this should be to the left and right of rating 
+
+make sure our price box should look like 4th attachment 
+
+stretch the navabr contents a bit 
+Airbnb logo is not fully visible
+
+
+5th attachment shows the navar
+https://airbnb-clone-umber-two.vercel.app/assets/images/ui/searchbar-house.png
+
+this si the home emoji 
+
+when i click on any image in gallary it should open a pag e, which would have all the rooms image listed and below that will ahve whole photo tour like list vertically , and it should be room wise, so if i clikc the image above for living room. then it should redirect em tot hat living room vertical list 
+
+111.5 x 105 for smaller images on top 
+and then for list
+458 x 305 for list images
+458 x 35 for text of living roo / dinining room / kitchen and etc wirth 32 px font size
+
+dimension are widht x height 
+976 width of whole card of 
+22 height of text below lving room or all room which shows AIr conditioned and all text with 16px font size
+
+and include onyl rooms in photo tour 
+now if i click on image in vertical list then it should show me lightbox imag ewith black bagkground 
+
+all the dimension i have stated were of div and text would explicitly mention font size
+
+
+all the dimension are with respect to 1440 x 900
+
+--------------------------------------------------
+PROMPT 11
+--------------------------------------------------
+
+Update the current Airbnb-clone implementation to match the attached reference
+screenshots. Do NOT rewrite the existing application or change unrelated
+functionality. This is a UI/layout correction.
+
+REFERENCE:
+- Attachment 1 = expected Photo Tour layout.
+- Attachment 2 = current Photo Tour implementation.
+- Attachment 3 = expected page layout after scrolling.
+- Attachment 4 = expected sticky navbar after scrolling.
+
+==================================================
+1. PHOTO TOUR — FIX LAYOUT
+==================================================
+
+The current Photo Tour is too narrow and vertically centered.
+
+Expected behavior/layout:
+- Photo Tour header should span the page width.
+- Back button stays toward the left edge.
+- "Photo tour" title is centered horizontally.
+- Share and Save remain on the right.
+- Thumbnail gallery should be arranged as a horizontal row near the top.
+- Thumbnails should remain compact and evenly spaced.
+- The main photo-tour content should be centered in the page but should NOT
+  be excessively narrow.
+- The current implementation has huge empty whitespace on both sides and
+  makes the main image/content look too small.
+- Increase the effective content width to visually match Attachment 1.
+
+Do not use transform: scale() or browser/page zoom to achieve this.
+
+Use responsive max-widths, width percentages, grid/flex and proper margins.
+
+==================================================
+2. PHOTO TOUR THUMBNAILS
+==================================================
+
+Expected:
+- Back button on left.
+- Thumbnail strip centered horizontally.
+- Share / Save on right.
+- Thumbnail images should have consistent dimensions and aspect ratios.
+- Active thumbnail should have the stronger/darker label/text treatment.
+- Inactive thumbnails should appear slightly muted.
+- Keep labels directly below thumbnails.
+- "Additional photos" should appear as the final item when applicable.
+
+Current implementation:
+- thumbnails/content are too compressed toward the center
+- excessive whitespace surround
+<truncated 11767 bytes>
+===
+
+Do not change:
+- routing
+- existing image data
+- existing gallery functionality
+- photo modal behavior
+- reservation functionality
+- existing interactions unless specifically mentioned above.
+
+Only modify the layout/styling/interaction required by this request.
+
+After implementation, verify all of these manually:
+
+1. Open Photo Tour → compare against Attachment 1.
+2. Compare current Photo Tour against Attachment 2 and eliminate the excessive
+   whitespace/narrow content.
+3. Scroll listing → compare sticky navbar against Attachment 4.
+4. Confirm sticky navbar stretches FULL viewport width.
+5. Confirm navbar contents remain properly centered.
+6. Confirm price/rating/Reserve appear on the right.
+7. Continue scrolling → booking card stops before Reviews.
+8. Check Reviews → rating layout matches the reference.
+9. Check review tags.
+10. Click Show more / Show less.
+11. Check review cards.
+12. Check "Where you'll sleep" image proportions.
+13. Test at 1440×900 and at a narrower desktop width.
+
+Do not just make the page "look bigger". Fix the underlying container,
+grid, width, spacing and sticky-position architecture so it matches the
+reference structurally.
+
+--------------------------------------------------
+PROMPT 12
+--------------------------------------------------
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true" role="presentation" focusable="false" style="display:block;height:100%;width:100%;fill:currentColor"><path d="M14 27v.2a4 4 0 0 1-3.8 3.8H4v-2h6.15a2 2 0 0 0 1.84-1.84L12 27zM10 1c.54 0 1.07.05 1.58.14l.38.07 17.45 3.65a2 2 0 0 1 1.58 1.79l.01.16v6.38a2 2 0 0 1-1.43 1.91l-.16.04-13.55 2.83 1.76 6.5A2 2 0 0 1 15.87 27l-.18.01h-3.93a2 2 0 0 1-1.88-1.32l-.05-.15-1.88-6.76A9 9 0 0 1 10 1zm5.7 24-1.8-6.62-1.81.38a9 9 0 0 1-1.67.23h-.33L11.76 25zM10 3a7 7 0 1 0 1.32 13.88l.33-.07L29 13.18V6.8L11.54 3.17A7.03 7.03 0 0 0 10 3zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"></path></svg>
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true" role="presentation" focusable="false" style="display:block;height:100%;width:100%;fill:currentColor"><path d="M16 1c4.26 0 7.6 4.44 7.97 10h.91a2 2 0 0 1 2 2v.22l-1.79 16A2 2 0 0 1 23.26 31l-.16.01H8.9a2 2 0 0 1-1.97-1.62l-.02-.16L6.44 25H5a2 2 0 0 1-2-1.85V14a5 5 0 0 1 4.78-5h.52c.94-4.62 4-8 7.7-8zm8.21 18H17v4a2 2 0 0 1-1.85 2h-6.7l.45 4h14.2zM15 21H5v2h10zm0-10H8a3 3 0 0 0-3 2.82V19h10zm9.88 2H17v4h7.44zM16 3c-2.52 0-4.8 2.44-5.65 6H15a2 2 0 0 1 2 1.85V11h4.96c-.34-4.55-2.95-8-5.96-8z"></path></svg>
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true" role="presentation" focusable="false" style="display:block;height:100%;width:100%;fill:currentColor"><path d="M20 1v2h-3v2h1a2 2 0 0 1 2 1.85V9a4 4 0 0 1 4 3.8V27a4 4 0 0 1-3.8 4H12a4 4 0 0 1-4-3.8V13a4 4 0 0 1 3.8-4h.2V7a2 2 0 0 1 1.85-2H15V3H8V1zm2 21H10v5a2 2 0 0 0 1.85 2H20a2 2 0 0 0 2-1.85V27zm0-6H10v4h12zm-2-5h-8a2 2 0 0 0-2 1.85V14h12v-1a2 2 0 0 0-2-2zm-2-4h-4v2h4z"></path></svg>
+
+<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="presentation" focusable="false" style="display:block;height:100%;width:100%;fill:currentColor"><path d="m4 2v2h2l.001 2h-1.001c-1.1045695 0-2 .8954305-2 2v16.3846154c0 3.0720253 2.20424471 5.6153846 5 
+<truncated 34221 bytes>
+keeping all paths inline throughout the UI.
+
+Use those exact paths. Do not alter their geometry.
+
+Example structure:
+
+`src/assets/svgs/`
+or the project's existing appropriate assets directory.
+
+Create reusable components/imports so the same icons can be used consistently in:
+- amenities
+- rating categories
+- listing sections
+
+### 7. IMPORTANT
+
+Do not solve sizing by using `transform: scale()` or browser zoom.
+
+Fix the actual:
+- max-width
+- width
+- grid/flex layout
+- margins
+- padding
+- image dimensions
+- sticky positioning
+- modal dimensions
+
+Use the screenshots as the visual source of truth.
+
+After changes, verify:
+1. Photo Tour matches the 1st reference.
+2. Lightbox matches the reference.
+3. Rating category dimensions/typography match the supplied reference.
+4. Guest Favourite laurels/rating match the reference.
+5. Show All Amenities opens the modal shown in the 5th reference.
+6. Modal scrolls internally and page behind it does not.
+7. Desktop layout matches approximately at 1440×900.
+8. Responsive behavior does not introduce horizontal overflow.
+
+Do not rewrite unrelated components or break existing routes, booking, gallery, or reservation functionality.
+
+--------------------------------------------------
+PROMPT 13
+--------------------------------------------------
+
+Don't make the left Photo Tour column sticky.
+Your reference shows the page itself scrolling through the photo-tour content. The header is fixed, but the left text should not independently stick unless the reference clearly does so.
+Don't say “32+ SVGs” if you have a specific supplied set. Tell it to use every SVG path you provided, preserve them exactly, and map them to the amenities. Also, avoid inventing icons for amenities where you didn't provide a path.
+
+alos reference image has been pasted to this promp u can process with ur plan
+
+--------------------------------------------------
+PROMPT 14
+--------------------------------------------------
+
+Make the following corrections to the existing implementation. Use the reference screenshots I provided in this conversation as the visual source of truth. Do not redesign unrelated parts.
+
+### 1. GUEST FAVOURITE / RATING SECTION
+
+The entire Guest Favourite + Overall Rating + category ratings must belong to ONE common section/container. Do not position the laurels/rating outside the section.
+
+Match the second attached reference image.
+
+Guest Favourite top section:
+- Center the laurels + 4.95 rating horizontally.
+- Use the supplied:
+  dist/assets/Laurel-left.png
+  dist/assets/Laurel-right.png
+- Laurel display size approximately 72x110px.
+- Overall 4.95 rating should be approximately 186x143px.
+- "Guest favourite" font-size: 21px.
+- Supporting text font-size: 15px.
+- "How reviews work" should be centered below it.
+- Do not put this content inside a separate card while the laurels are outside. Everything belongs to the same section.
+
+IMPORTANT: If the Laurel PNGs have a baked-in gray/colored background, do not show that rectangular background. The visible result must look like the reference with only the laurels visible. CSS background-color cannot remove a baked-in PNG background; use a transparent version or otherwise remove the baked-in background without changing the laurel artwork.
+
+### 2. CATEGORY RATINGS
+
+The category rating section must be BELOW Guest Favourite and match the second reference.
+
+Order:
+Overall rating | Cleanliness | Accuracy | Check-in | Communication | Location | Value
+
+Overall rating:
+- It must use horizontal progress bars exactly like the reference.
+- Do NOT use the current vertical bars.
+- Show labels 5, 4, 3, 2, 1 with horizontal rating bars.
+
+Each category:
+- Category block approximately 102x130px.
+- SVG/icon display approximately 32x32px.
+- Rating number ABOVE the SVG.
+- Rating number bold.
+- Category name BELOW the SVG.
+- Category name font-size approximately 14px.
+- Keep vertical dividers between categories.
+- Match spacing/alignment from the reference screenshot.
+
+The 
+<truncated 2347 bytes>
+using browser zoom, transform: scale(), or arbitrary global scaling.
+
+Use:
+- max-width
+- width
+- grid/flex
+- gap
+- padding/margin
+- responsive breakpoints
+
+The desktop layout should closely match the 1440px reference while remaining responsive on smaller screens.
+
+### 7. AMENITY LIST ICONS
+
+The SVG icons used in the amenities/list sections are currently too large.
+
+Set the displayed amenity/list SVG size to:
+
+24x24px
+
+Do not change the SVG artwork itself. Only control its rendered size.
+
+Keep proper alignment between:
+24x24 SVG + amenity text.
+
+### 8. IMPORTANT
+
+Use the supplied screenshots as pixel/layout references rather than approximating the design.
+
+Do not modify existing functionality unnecessarily.
+
+Do not replace the supplied SVGs with another icon library.
+
+Do not create a visual "selected" state for Photo Tour thumbnails.
+
+Do not put the Guest Favourite laurels outside the main Guest Favourite section.
+
+Do not use vertical progress bars for Overall rating.
+
+After implementation, verify the page at approximately 1440x900 and make the spacing, widths, typography and alignment visually match the references.
+
+--------------------------------------------------
+PROMPT 15
+--------------------------------------------------
+
+Make these precise corrections to the EXISTING property details page. Use the attached screenshot as the visual reference and preserve all existing functionality.
+
+### MAIN NAVBAR
+
+The main navbar must have:
+- Full-width outer navbar.
+- One centered inner container approximately 1310px × 88px.
+
+LEFT SECTION:
+- Airbnb logo: approximately 103 × 32px.
+
+CENTER SEARCH:
+- Search container: approximately 386 × 46px.
+- It contains exactly 3 sections:
+  1. Anywhere
+  2. Anytime
+  3. Add guests
+- Each section should have the same Airbnb-style dividers/alignment.
+- Anywhere image/icon: approximately 48 × 48px.
+- Anytime text width approximately 56px.
+- Add guests text width approximately 73px.
+- Search button/icon container: 32 × 32px.
+
+RIGHT SECTION:
+- Approximately 221 × 44px total.
+- Become a host: approximately 125px wide.
+- Globe button: 40 × 40px.
+- Menu/profile/settings control: 40 × 40px.
+
+Do not use transform/scale/browser zoom to achieve these dimensions. Use actual CSS sizing and spacing.
+
+### PROPERTY HEADER
+
+The property title must appear ABOVE the gallery and remain on ONE LINE.
+
+Current demo contains this metadata line:
+"4.98 • 128 reviews • Superhost • Malibu, California, United States"
+
+REMOVE THAT ENTIRE METADATA DIV.
+
+Do not replace it with another metadata row.
+
+The structure should be:
+
+Property title
+Share / Save
+Gallery
+
+Match the screenshot's spacing and alignment.
+
+### SHARE / SAVE
+
+- Share SVG: 16 × 16px.
+- Save SVG: 16 × 16px.
+- Share text approximately 37 × 16px.
+- Save text approximately 30 × 16px.
+- Keep the icons and text horizontally aligned.
+
+### SCROLLING SECONDARY NAVBAR
+
+Keep the separate sticky section navbar discussed previously:
+
+Photos | Amenities | Reviews | Location     price + rating + Reserve
+
+Behavior:
+- At the top of the page: show ONLY the main Airbnb navbar.
+- After scrolling: hide the main Airbnb navbar completely.
+- Show ONLY the secondary sticky navbar.
+- The two navbars must never be visible together.
+- Secondary navbar must stretch across the full viewport width.
+
+### IMPORTANT
+
+Use the attached screenshot as the visual source of truth for the main navbar and title/gallery header.
+
+Do not redesign unrelated components.
+Do not remove existing functionality.
+Do not change the gallery behavior.
+Do not introduce a second metadata line.
+Verify the result at approximately 1440 × 900.
+
+--------------------------------------------------
+PROMPT 16
+--------------------------------------------------
+
+Proceed with the implementation. Do NOT create another plan or ask for approval. Inspect the existing codebase and use the reference Airbnb URL through your MCP to verify the actual layout/behavior.
+
+I have attached 5 screenshots:
+- 21.29.35 = reference for listing title/header
+- 21.29.46 = current Photo Tour
+- 21.29.58 = target Photo Tour
+- 21.31.17 = target section below listing
+- 21.32.12 = current section below listing
+
+Fix the following precisely:
+
+PHOTO TOUR
+1. Match screenshot 21.29.58.
+2. Keep the Photo Tour content in a 2-column layout:
+   - left: room title + amenities text
+   - right: image gallery
+3. Room title: 458x35, font-size 32px.
+4. Amenities line: 458x22, font-size 16px.
+5. Right gallery:
+   - hero image: 458x305
+   - remaining images: 2 per row
+   - each secondary image: 223x148
+   - use object-fit: cover and consistent border radius.
+6. Do NOT show captions such as “Ensuite Spa Bathroom” under individual images. The text below/alongside the gallery should only identify the room/section, e.g. Living room, Bedroom, Bathroom, etc., as shown in the reference.
+7. Add enough photos to at least several rooms so the gallery actually demonstrates the hero + 2-column secondary-image layout. Use the existing image assets where available and, if necessary, use the reference site's MCP to obtain suitable additional image URLs/assets. Do not invent unrelated photos.
+8. Thumbnail navigation at the top:
+   - no selected/active darkening state
+   - all thumbnails should have the same normal appearance
+   - hovering a thumbnail should zoom it only slightly, around 5–7%
+   - use this font:
+     "Airbnb Cereal VF", Circular, -apple-system, "system-ui", Roboto, "Helvetica Neue", sans-serif
+9. Photo Tour header:
+   - Share and Save must be SVG icons ONLY, no text
+   - each icon area: 40x40px
+   - match the reference positioning
+10. Remove any unnecessary empty div/space caused by the previously removed caption/line. Sections must align continuously with no unexplained blank column/row.
+
+MAIN L
+<truncated 2424 bytes>
+ine/div.
+4. The property information, Guest Favourite card, host/features/content and booking card should occupy the same horizontal structure as the reference.
+5. Do not simply hide elements with CSS if their parent container is causing the spacing problem; remove/fix the unnecessary wrapper or grid/flex track causing the empty space.
+6. Preserve existing functionality.
+
+IMPORTANT
+- First inspect the existing component structure and identify which components control each area. Do not duplicate components unnecessarily.
+- Reuse existing assets/components where possible.
+- Use the supplied Laurel PNGs rather than recreating them.
+- Use the supplied SVG paths by placing them in a reusable icons/SVG folder and importing them.
+- Do not modify unrelated pages or functionality.
+- Do not replace the existing data model just to achieve the visual result.
+- After implementation, run the app and compare the result against all 5 screenshots and the reference website through MCP.
+- Fix obvious spacing, sizing, alignment and responsive issues before finishing.
+- Do not stop after making only superficial CSS changes; fix the actual layout structure where necessary.
+
+--------------------------------------------------
+PROMPT 17
+--------------------------------------------------
+
+Proceed directly with these final corrections. Do not create another implementation plan.
+
+Use the newly attached screenshots as visual references:
+1. Screenshot 21.53.34 = scroll navbar + review/category reference
+2. Screenshot 22.00.45 = reviews page reference
+3. Screenshot 22.01.39 = listing title/share/save alignment reference
+
+Also continue using the Airbnb reference URL through MCP where useful to verify spacing/behavior.
+
+IMPORTANT: Do not change unrelated functionality or rebuild the application from scratch.
+
+### 1. SCROLL NAVBAR
+- When the user scrolls down, show ONLY the compact listing navbar.
+- The main/top navbar must disappear completely.
+- Compact navbar height: exactly 66px.
+- Match the reference screenshot.
+- Each navigation text item should have approximately 65px width:
+  Photos / Amenities / Reviews / Location.
+- Preserve the active underline behavior only for the currently visible listing section.
+- Keep price/rating/reserve on the right.
+- Do not allow the navbar to overlap or create extra vertical spacing.
+
+### 2. CURRENCY — INR ONLY
+Use Indian Rupees everywhere in the listing UI:
+- ₹28,499
+- ₹450/night
+etc.
+
+Remove all dollar/USD formatting from the entire application.
+Do not display "$", "USD", or "$ USD" anywhere.
+
+### 3. REMOVE FOOTER
+Remove the entire footer section, including:
+Support
+Hosting
+Airbnb
+Privacy
+Terms
+Sitemap
+Company details
+English (US)
+$ USD
+and all related footer spacing.
+
+Do not leave an empty footer container behind.
+
+### 4. REVIEW CATEGORY TAGS
+Match the review-category pills from the reference.
+
+Use these categories:
+- Condition
+- Hospitality
+- Cleanliness
+- Amenities
+- Decor
+- Indoor spaces
+- Location
+
+Each tag:
+- approximately 101px × 20px
+- text: 16px
+- emoji/icon inside the tag: approximately 20×20px
+- add a small dummy frequency/count after the category, e.g. 4, 8, 6, etc.
+- keep consistent spacing and alignment
+- rounded bordered pill appearance like the reference.
+
+Do not add unrelated categories.
+
+### 5. REVIEWS PAGE
+Use Screenshot 22
+<truncated 2471 bytes>
+age only around 5–7%.
+- Use:
+  "Airbnb Cereal VF", Circular, -apple-system, "system-ui", Roboto, "Helvetica Neue", sans-serif
+- Photo Tour Share and Save should be SVG icons ONLY, without text.
+- Each icon area: 40×40px.
+
+### 10. SVG SIZING
+For amenity lists and feature lists:
+- SVG = 24×24px.
+- Do not allow the SVG's intrinsic dimensions to make it larger.
+- Use consistent alignment for every icon.
+
+### 11. LAURELS / GUEST FAVOURITE
+Continue using:
+dist/assets/Laurel-left.png
+dist/assets/Laurel-right.png
+
+Do not recreate the laurels.
+Do not distort their aspect ratio.
+
+### 12. FINAL CHECK
+After making the changes:
+- run the application
+- check the page at the top and while scrolling
+- verify the main navbar disappears when the scroll navbar appears
+- verify no blank space remains where removed elements used to be
+- verify all currency is ₹
+- verify footer is completely gone
+- verify title + Share/Save are one row
+- verify reviews match the reference structure
+- verify Photo Tour has multiple images for at least 2 rooms
+- verify all amenity/feature SVGs are 24×24
+- compare visually against all attached screenshots.
+
+Fix any obvious alignment/spacing issues before finishing.
+
+--------------------------------------------------
+PROMPT 18
+--------------------------------------------------
+
+Proceed with these final UI corrections. Do not create another plan. Make the changes directly.
+
+I am attaching the reference/current screenshots mentioned below. Use them strictly for visual comparison.
+
+IMPORTANT:
+- Do not rebuild unrelated components.
+- Do not change existing functionality unless required for these UI fixes.
+- Keep the existing data and interactions.
+- Prioritize matching the reference screenshots in spacing, sizing, alignment and hierarchy.
+
+==================================================
+1. MORE STAYS NEARBY — INR ONLY
+==================================================
+
+In the "More stays nearby" section:
+
+- Every listing price must use Indian Rupees.
+- NEVER show $ or USD anywhere.
+- Example:
+  ₹850 night
+  ₹1,200 night
+  ₹950 night
+  ₹1,500 night
+  ₹725 night
+
+Keep the existing listing cards/layout.
+
+Also fix any broken/missing image in the nearby listings. Every card should have a valid image.
+
+==================================================
+2. PRICE CONSISTENCY — TOP VS BOOKING CARD
+==================================================
+
+The price/rating information shown in the compact scroll navbar and the booking/reservation card must be consistent.
+
+For example, if the listing uses:
+
+₹450 night
+★ 4.98 (128)
+
+then the corresponding booking information should not use a conflicting/different price or rating.
+
+Likewise, if the booking card shows the total:
+₹28,499 for 5 nights
+
+that should remain the calculated total for the same ₹450/night listing.
+
+Do not randomly change values. Use one source of truth for listing price/rating/review count wherever possible.
+
+==================================================
+3. FEATURE SVG SIZE
+==================================================
+
+The "Dedicated workspace" feature and the other feature items must use the same SVG sizing.
+
+SVG:
+24px × 24px
+
+Do NOT allow Dedicated workspace to appear larger than:
+- Self check-in
+- Free cancellation
+- other feature icons
+
+Every feature icon should align consistently 
+<truncated 6635 bytes>
+arby listings
+- any reservation-related display
+- any price summaries
+
+==================================================
+15. FINAL QA
+==================================================
+
+After implementation, run the application and manually verify:
+
+1. Top navbar works.
+2. On scroll, top navbar disappears.
+3. Scroll navbar is exactly 66px high.
+4. Scroll navbar right side matches reference.
+5. Price/rating values are consistent.
+6. All prices use ₹.
+7. More stays nearby uses ₹.
+8. Footer remains removed.
+9. Review tags are 48px high.
+10. Feature SVGs are consistently 24×24.
+11. Cancellation/house-rules/safety items have SVG icons.
+12. Meet Your Host matches the attached horizontal-card reference.
+13. Photo Tour has multiple images for at least 2 rooms.
+14. Photo Tour hero + 2-column secondary image layout works.
+15. No individual photo captions are shown.
+16. Photo Tour thumbnails use the specified font.
+17. Thumbnail hover zoom is subtle 5–7%.
+18. Photo Tour Share/Save are SVG-only 40×40.
+19. Listing title + Share/Save are on one row.
+20. No unnecessary blank div/spacing remains.
+
+Compare the final result against the attached screenshots before finishing.
+
+--------------------------------------------------
+PROMPT 19
+--------------------------------------------------
+
+can we have airbnb font in this, the clone and this looks so diff for font only ?
+like how can i implement that font , do u want ,e to get the link from google fonts?
+
+--------------------------------------------------
+PROMPT 20
+--------------------------------------------------
+
+also tell me did u remove laurel left and right png ?? where r they ?
+i have uploaded it twi yet i cant find them there in dist/ assets , it was displaying at first not anymore
+
+--------------------------------------------------
+PROMPT 21
+--------------------------------------------------
+
+have the same price in scroll navbar and below in price box
+
+--------------------------------------------------
+PROMPT 22
+--------------------------------------------------
+
+<path d="M1494.71 456.953C1458.28 412.178 1408.46 389.892 1349.68 389.892C1233.51 389.892 1146.18 481.906 1146.18 605.892C1146.18 729.877 1233.51 821.892 1349.68 821.892C1408.46 821.892 1458.28 799.605 1494.71 754.83L1500.95 810.195H1589.84V401.588H1500.95L1494.71 456.953ZM1369.18 736.895C1295.33 736.895 1242.08 683.41 1242.08 605.892C1242.08 528.373 1295.33 474.888 1369.18 474.888C1443.02 474.888 1495.49 529.153 1495.49 605.892C1495.49 682.63 1443.8 736.895 1369.18 736.895ZM1656.11 810.195H1750.46V401.588H1656.11V810.195ZM948.912 666.715C875.618 506.859 795.308 344.664 713.438 184.809C698.623 155.177 670.554 98.2527 645.603 67.8412C609.736 24.1733 556.715 0.779785 502.915 0.779785C449.115 0.779785 396.094 24.1733 360.227 67.8412C335.277 98.2527 307.207 155.177 292.392 184.809C210.522 344.664 130.212 506.859 56.9187 666.715C47.5621 687.769 24.9504 737.675 16.3736 760.289C6.2373 787.581 0.779297 817.213 0.779297 846.845C0.779297 975.509 101.362 1079.22 235.473 1079.22C346.193 1079.22 434.3 1008.26 502.915 934.18C571.53 1008.26 659.638 1079.22 770.357 1079.22C904.468 1079.22 1005.83 975.509 1005.83 846.845C1005.83 817.213 999.593 787.581 989.457 760.289C980.88 737.675 958.268 687.769 948.912 666.715ZM502.915 810.195C447.555 738.455 396.094 649.56 396.094 577.819C396.094 506.079 446.776 470.209 502.915 470.209C559.055 470.209 610.516 508.419 610.516 577.819C610.516 647.22 558.275 738.455 502.915 810.195ZM770.357 998.902C688.362 998.902 618.032 941.557 555.741 872.656C619.966 792.541 690.826 679.121 690.826 577.819C690.826 458.513 598.04 389.892 502.915 389.892C407.79 389.892 315.784 458.513 315.784 577.819C315.784 679.098 386.145 792.478 450.144 872.593C387.845 941.526 317.491 998.902 235.473 998.902C146.586 998.902 81.0898 931.061 81.0898 846.845C81.0898 826.57 84.2087 807.856 91.2261 788.361C98.2436 770.426 120.855 720.52 130.212 701.025C203.505 541.17 282.256 380.534 364.126 220.679C378.941 191.047 403.891 141.921 422.605 119.307C442.877 94.3538 470.947 81.0975 502.915 81.0975C534.883 81.0975 562.9
+<truncated 801 bytes>
+H2604.24V810.195H2698.59V573.921C2698.59 516.217 2741.47 474.888 2800.73 474.888C2856.87 474.888 2888.84 513.097 2888.84 578.599V810.195H2983.19V566.903C2983.19 457.733 2923.15 389.892 2827.24 389.892ZM1911.86 460.072L1905.62 401.588H1816.73V810.195H1911.08V604.332C1911.08 532.592 1954.74 486.585 2027.26 486.585C2042.85 486.585 2058.44 488.144 2070.92 492.043V401.588C2059.22 396.91 2044.41 395.35 2028.04 395.35C1978.58 395.35 1936.66 421.177 1911.86 460.072ZM2353.96 389.892C2295.15 389.892 2244.21 413.098 2208.15 456.953V226.917H2113.8V810.195H2202.69L2208.93 754.83C2245.36 799.605 2295.18 821.892 2353.96 821.892C2470.13 821.892 2557.46 729.877 2557.46 605.892C2557.46 481.906 2470.13 389.892 2353.96 389.892ZM2334.46 736.895C2259.84 736.895 2208.15 682.63 2208.15 605.892C2208.15 529.153 2259.84 474.888 2334.46 474.888C2409.09 474.888 2461.56 528.373 2461.56 605.892C2461.56 683.41 2408.31 736.895 2334.46 736.895ZM1703.28 226.917C1669.48 226.917 1642.08 254.326 1642.08 288.13C1642.08 321.934 1669.48 349.343 1703.28 349.343C1737.09 349.343 1764.49 321.934 1764.49 288.13C1764.49 254.326 1737.09 226.917 1703.28 226.917Z"></path>
+
+svg for AIRbnb logo
+size 103 x 32
+
+--------------------------------------------------
+PROMPT 23
+--------------------------------------------------
+
+make dedicated workspace svg small like 24 x 24
+
+--------------------------------------------------
+PROMPT 24
+--------------------------------------------------
+
+make svg 24 x 24 and svg in one line and in other line and content from next line
+in things to know section
+
+--------------------------------------------------
+PROMPT 25
+--------------------------------------------------
+
+when i click on reserve it should give alert like you wont be charged yet in back pop up like this below the screen
+
+--------------------------------------------------
+PROMPT 26
+--------------------------------------------------
+
+svgs are still in same line as content
+
+also u screwed the whole screensize and dimension just for alert
+
+make everything normal size like this
+
+--------------------------------------------------
+PROMPT 27
+--------------------------------------------------
+
+the dimesion is literally screwed revert back those changes just above that pop thingly , revert any dimension chnages
+
+--------------------------------------------------
+PROMPT 28
+--------------------------------------------------
+
+in things to know section look , svg should be diff line , and next line should have content , make it inline
+
+span tag didnt work
+
+when i click on reserve it should give alert like you wont be charged yet in back pop up , without changing the dimesion
+
+--------------------------------------------------
+PROMPT 29
+--------------------------------------------------
+
+in both reservse button ins croll navabar and price card also , design alert a bit
+
+--------------------------------------------------
+PROMPT 30
+--------------------------------------------------
+
+Prefer reproducing the reference's actual container logic rather than hardcoding
+margin-left: 80px and margin-right: 80px if the existing architecture uses a
+centered max-width container.
+
+At a 1440px viewport, the desired behavior is:
+
+viewport: 1440px
+content/max-width: 1280px
+left space: 80px
+right space: 80px
+
+So first check whether the correct implementation is something equivalent to:
+
+max-width: 1280px;
+width: 100%;
+margin-inline: auto;
+padding-inline: 0;
+
+or another existing project pattern that produces the same result.
+
+Do NOT simply add another wrapper or additional margins.
+
+The key requirement is:
+- At 1440px viewport → content area = 1280px
+- left boundary = 80px
+- right boundary = 80px
+- no 24px horizontal padding on the page-wide container
+
+If a max-width container already exists, modify that existing container instead of
+creating a new one.
+
+Also check for nested containers that may still impose the old:
+margin: 160px auto;
+padding: 24px;
+
+Remove/adjust the source of those values at the appropriate parent level rather
+than overriding them individually in every section.
+
+After changing it, inspect the actual computed box model in DevTools and confirm
+that the page-wide container is producing the intended 1280px content area at
+1440px × 900px.
+
+Do not change individual child widths just to make the screenshot look correct.
+The children should naturally align once the correct parent container is fixed.
+
+--------------------------------------------------
+PROMPT 31
+--------------------------------------------------
+
+Prefer reproducing the reference's actual container logic rather than hardcoding
+margin-left: 80px and margin-right: 80px if the existing architecture uses a
+centered max-width container.
+
+At a 1440px viewport, the desired behavior is:
+
+viewport: 1440px
+content/max-width: 1280px
+left space: 80px
+right space: 80px
+
+So first check whether the correct implementation is something equivalent to:
+
+max-width: 1280px;
+width: 100%;
+margin-inline: auto;
+padding-inline: 0;
+
+or another existing project pattern that produces the same result.
+
+Do NOT simply add another wrapper or additional margins.
+
+The key requirement is:
+- At 1440px viewport → content area = 1280px
+- left boundary = 80px
+- right boundary = 80px
+- no 24px horizontal padding on the page-wide container
+
+If a max-width container already exists, modify that existing container instead of
+creating a new one.
+
+Also check for nested containers that may still impose the old:
+margin: 160px auto;
+padding: 24px;
+
+Remove/adjust the source of those values at the appropriate parent level rather
+than overriding them individually in every section.
+
+After changing it, inspect the actual computed box model in DevTools and confirm
+that the page-wide container is producing the intended 1280px content area at
+1440px × 900px.
+
+Do not change individual child widths just to make the screenshot look correct.
+The children should naturally align once the correct parent container is fixed.
+
+Don't do this:
+
+.gallery {
+  margin-left: 80px;
+}
+
+.host-section {
+  margin-left: 80px;
+}
+
+.booking {
+  margin-right: 80px;
+}
+
+160px margins
+24px padding
+1072px content
+
+1440px viewport
+│
+├── 80px
+├────── 1280px main container ──────┤
+└── 80px
+
+--------------------------------------------------
+PROMPT 32
+--------------------------------------------------
+
+make the height of this section 130 px , and extend it to 1280 width with even space between
+
+--------------------------------------------------
+PROMPT 33
+--------------------------------------------------
+
+this is boxmodel for navbar
+
+--------------------------------------------------
+PROMPT 34
+--------------------------------------------------
+
+3 svgs should be in diff line 
+then content , make svg in another div and have it in flex box 
+svg of 24 x 24
+
+--------------------------------------------------
+PROMPT 35
+--------------------------------------------------
+
+align-itemscenter
+box-sizingborder-box
+colorrgb(34, 34, 34)
+displaygrid
+font-family"Airbnb Cereal VF", Circular, -apple-system, "system-ui", "system-ui", Roboto, "Helvetica Neue", sans-serif
+font-size14px
+grid-template-columns438.219px 403.555px 438.227px
+height88px
+line-height20.02px
+margin-bottom0px
+margin-left0px
+margin-right0px
+margin-top0px
+max-width1760px
+text-renderingoptimizelegibility
+unicode-bidiisolate
+width1280px
+-webkit-font-smoothingantialiased
+
+for navbar in 1280 px
+
+--------------------------------------------------
+PROMPT 36
+--------------------------------------------------
+
+make the layout of meet my host in this layout
+
+--------------------------------------------------
+PROMPT 37
+--------------------------------------------------
+
+in navbar make this the last 2 icons 
+M8 .25a7.77 7.77 0 0 1 7.75 7.78 7.75 7.75 0 0 1-7.52 7.72h-.25A7.75 7.75 0 0 1 .25 8.24v-.25A7.75 7.75 0 0 1 8 .25zm1.95 8.5h-3.9c.15 2.9 1.17 5.34 1.88 5.5H8c.68 0 1.72-2.37 1.93-5.23zm4.26 0h-2.76c-.09 1.96-.53 3.78-1.18 5.08A6.26 6.26 0 0 0 14.17 9zm-9.67 0H1.8a6.26 6.26 0 0 0 3.94 5.08 12.59 12.59 0 0 1-1.16-4.7l-.03-.38zm1.2-6.58-.12.05a6.26 6.26 0 0 0-3.83 5.03h2.75c.09-1.83.48-3.54 1.06-4.81zm2.25-.42c-.7 0-1.78 2.51-1.94 5.5h3.9c-.15-2.9-1.18-5.34-1.89-5.5h-.07zm2.28.43.03.05a12.95 12.95 0 0 1 1.15 5.02h2.75a6.28 6.28 0 0 0-3.93-5.07z
+
+this is the globe kinda thing
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true" role="presentation" focusable="false" style="display:block;height:100%;width:100%;fill:none;stroke:currentColor;stroke-width:3;overflow:visible"><g fill="none"><path d="M2 16h28M2 24h28M2 8h28"></path></g></svg>
+this is the hamburger thign
+
+--------------------------------------------------
+PROMPT 38
+--------------------------------------------------
+
+make the reserve buttons bit rounded like this
+
+--------------------------------------------------
+PROMPT 39
+--------------------------------------------------
+
+Double bed · Air conditioning · Bed linen · Ceiling fan · Clothes storage · Cot · Hangers · Iron · Room-darkening blinds · Cleaning available during stay · Cleaning products · Long-term stays allowed · Private entrance · Wifi
+
+have such text below bedroom
+
+
+Hairdryer · Hot water · Shampoo · Shower gel
+
+this below bathroom
+
+and something like this below every room in photo tour , also in light house in black bg , the back back button at top left which gets u out of light box should be white for better viwsiblilty
+
+--------------------------------------------------
+PROMPT 40
+--------------------------------------------------
+
+overall rating should aligned as cleanliness , value , comm , location
+
+--------------------------------------------------
+PROMPT 41
+--------------------------------------------------
+
+make the height of this div big so rating thing dont overlap and alignment is good Screenshot is attached for reference

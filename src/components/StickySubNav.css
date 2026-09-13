@@ -1,0 +1,118 @@
+.sticky-subnav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 66px;
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--color-border-subtle);
+  z-index: 95;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+  animation: slideDownSubnav 0.2s ease-out;
+}
+
+@keyframes slideDownSubnav {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.sticky-subnav-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 0 80px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.subnav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 100%;
+}
+
+.subnav-btn {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-dark);
+  height: 100%;
+  width: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 3px solid transparent;
+  transition: border-color 0.15s ease, color 0.15s ease;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  cursor: pointer;
+}
+
+.subnav-btn:hover {
+  border-bottom-color: var(--color-border-light);
+}
+
+.subnav-btn.active {
+  border-bottom-color: var(--color-text-dark);
+}
+
+.subnav-right-cta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.subnav-booking-info {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.subnav-price-rating {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.subnav-price {
+  font-size: 16px;
+  color: var(--color-text-dark);
+}
+
+.subnav-night {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.subnav-rating {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-dark);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.subnav-reserve-btn {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 14px 24px;
+  border-radius: 40px;
+  transition: background-color 0.15s ease;
+}
+
+.subnav-reserve-btn:hover {
+  background-color: var(--color-primary-hover);
+}

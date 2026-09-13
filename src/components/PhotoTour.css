@@ -1,0 +1,226 @@
+.photo-tour-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: #ffffff;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  animation: fadeInTour 0.25s ease-out;
+}
+
+@keyframes fadeInTour {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Sticky Header Bar */
+.tour-sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--color-border-subtle);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.tour-header-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-dark);
+}
+
+.tour-back-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-dark);
+  transition: background-color 0.15s ease;
+}
+
+.tour-back-btn:hover {
+  background-color: var(--color-bg-gray);
+}
+
+.back-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.tour-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tour-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: none;
+  color: var(--color-text-dark);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.tour-action-btn:hover {
+  background-color: var(--color-bg-gray);
+}
+
+/* Main Content 2-Column Layout */
+.tour-main-content {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 48px 24px 64px 24px;
+}
+
+.tour-categories-list {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.tour-category-section {
+  display: flex;
+  gap: 80px;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+}
+
+.tour-left-column {
+  width: 458px;
+  flex-shrink: 0;
+}
+
+.tour-room-title {
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--color-text-dark);
+  margin-bottom: 8px;
+  line-height: 35px;
+}
+
+.tour-room-subtitle {
+  font-size: 16px;
+  color: var(--color-text-light);
+  line-height: 22px;
+}
+
+.tour-right-column {
+  width: 458px;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.tour-gallery-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.tour-gallery-item.main-image {
+  grid-column: span 2;
+}
+
+.tour-photo-btn {
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: var(--color-bg-gray);
+}
+
+.tour-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 0.2s ease;
+}
+
+.tour-photo-btn:hover .tour-img {
+  filter: brightness(0.85);
+}
+
+.tour-photo-caption {
+  font-size: 14px;
+  color: var(--color-text-dark);
+  margin-top: 8px;
+  text-align: left;
+}
+
+/* Header Thumbnails */
+.tour-nav-thumbnails {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  overflow-x: auto;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto 48px auto;
+}
+
+.nav-thumb-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.2s ease;
+}
+
+.nav-thumb-img-wrapper {
+  width: 111.5px;
+  height: 105px;
+  border-radius: 8px;
+  margin-bottom: 4px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.nav-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+
+.nav-thumb-btn:hover .nav-thumb-img {
+  transform: scale(1.05);
+}
+
+.nav-thumb-label {
+  font-family: "Airbnb Cereal VF", Circular, -apple-system, "system-ui", Roboto, "Helvetica Neue", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-dark);
+}
+
