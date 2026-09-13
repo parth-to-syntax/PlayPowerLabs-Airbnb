@@ -38,11 +38,11 @@ export default function PropertyLowerDetails({ listing }) {
         {/* Guest Favourite Top Section */}
         <div className="guest-favourite-top">
           <div className="laurels-score-container">
-            <img src="dist/assets/laurel-left.png" alt="Laurel Left" className="laurel-img-left" style={{ mixBlendMode: 'multiply' }} />
+            <img src="/images/laurel-left.png" alt="Laurel Left" className="laurel-img-left" style={{ mixBlendMode: 'multiply' }} />
             <div className="favourite-score-center">
               <span className="big-rating-number">{rating.toFixed(2)}</span>
             </div>
-            <img src="dist/assets/laurel-right.png" alt="Laurel Right" className="laurel-img-right" style={{ mixBlendMode: 'multiply' }} />
+            <img src="/images/laurel-right.png" alt="Laurel Right" className="laurel-img-right" style={{ mixBlendMode: 'multiply' }} />
           </div>
           <div className="favourite-text-container">
             <h3 className="favourite-title">Guest favourite</h3>

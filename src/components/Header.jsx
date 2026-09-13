@@ -13,7 +13,7 @@ export default function Header() {
 
         {/* Search Control */}
         <div className="header-search-bar" role="search" tabIndex={0}>
-          <img src="dist/assets/anywhere.png" alt="Home" className="searchbar-house-icon" />
+          <img src="/images/anywhere.png" alt="Home" className="searchbar-house-icon" />
           <button className="search-part" type="button">
             Anywhere
           </button>
