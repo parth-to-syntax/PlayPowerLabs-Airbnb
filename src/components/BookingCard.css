@@ -223,3 +223,17 @@
   height: 16px;
   fill: currentColor;
 }
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 1127px) {
+  .booking-card-wrapper {
+    width: 100%;
+    position: static;
+    margin-top: 32px;
+  }
+
+  .booking-card {
+    width: 100%;
+    max-width: 100%;
+  }
+}

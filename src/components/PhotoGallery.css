@@ -110,3 +110,36 @@
   height: 14px;
   fill: currentColor;
 }
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 1127px) {
+  .gallery-grid {
+    height: 400px;
+  }
+}
+
+@media (max-width: 743px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    height: auto;
+    border-radius: 0;
+    gap: 4px;
+  }
+  
+  .hero-photo-wrapper {
+    height: 300px;
+    border-radius: 0;
+  }
+  
+  .secondary-photos-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    height: auto;
+    gap: 4px;
+  }
+
+  .secondary-photo-wrapper {
+    aspect-ratio: 1;
+    border-radius: 0 !important;
+  }
+}

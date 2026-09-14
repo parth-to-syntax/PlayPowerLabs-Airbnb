@@ -162,3 +162,38 @@
   height: 16px;
   color: var(--color-text-dark);
 }
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 1127px) {
+  .header-container {
+    padding: 0 40px;
+  }
+}
+
+@media (max-width: 743px) {
+  .header-container {
+    padding: 16px 24px;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: 
+      "logo user"
+      "search search";
+    height: auto;
+    gap: 16px;
+  }
+  
+  .logo-link {
+    grid-area: logo;
+    justify-self: start;
+  }
+
+  .header-user-nav {
+    grid-area: user;
+    justify-self: end;
+  }
+
+  .header-search-bar {
+    grid-area: search;
+    width: 100%;
+    max-width: 100%;
+  }
+}
