@@ -224,3 +224,33 @@
   color: var(--color-text-dark);
 }
 
+/* --- Responsive Adjustments --- */
+@media (max-width: 1127px) {
+  .tour-category-section {
+    flex-direction: column;
+    gap: 32px;
+    align-items: flex-start;
+  }
+  .tour-left-column {
+    width: 100%;
+  }
+  .tour-right-column {
+    width: 100%;
+  }
+  .tour-nav-thumbnails {
+    justify-content: flex-start;
+    padding-bottom: 8px;
+  }
+}
+
+@media (max-width: 743px) {
+  .tour-main-content {
+    padding: 24px 16px 48px 16px;
+  }
+  .tour-right-column {
+    grid-template-columns: 1fr;
+  }
+  .tour-sticky-header {
+    padding: 12px 16px;
+  }
+}

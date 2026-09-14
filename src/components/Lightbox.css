@@ -213,3 +213,33 @@
   height: 100%;
   object-fit: cover;
 }
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 743px) {
+  .lightbox-header {
+    padding: 0 16px;
+  }
+  .lightbox-stage {
+    padding: 16px 8px;
+  }
+  .nav-arrow-btn {
+    width: 36px;
+    height: 36px;
+    border: none;
+  }
+  .arrow-icon {
+    width: 16px;
+    height: 16px;
+  }
+  .lightbox-image-container {
+    max-width: 90vw;
+  }
+  .lightbox-thumbnail-bar {
+    padding: 10px 16px;
+    height: auto;
+  }
+  .thumbnail-item-btn {
+    width: 80px;
+    height: 75px;
+  }
+}
