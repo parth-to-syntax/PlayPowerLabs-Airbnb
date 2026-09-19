@@ -24,11 +24,11 @@ export default function PropertyLowerDetails({ listing }) {
   ];
 
   const nearbyStays = [
-    { id: 1, img: '/images/photo3.jpg', title: 'Modern Malibu Villa', distance: '1.2 km away', price: '₹850' },
-    { id: 2, img: '/images/photo2.jpg', title: 'Oceanfront Glass House', distance: '2.5 km away', price: '₹1,200' },
-    { id: 3, img: '/images/photo4.jpg', title: 'Seaside Modern Oasis', distance: '0.8 km away', price: '₹950' },
-    { id: 4, img: '/images/photo5.jpg', title: 'Cliffside Estate', distance: '3.1 km away', price: '₹1,500' },
-    { id: 5, img: '/images/photo6.jpg', title: 'Beachfront Bungalow', distance: '1.5 km away', price: '₹725' },
+    { id: 1, img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=400&q=80', title: 'Modern Malibu Villa', distance: '1.2 km away', price: '₹38,500' },
+    { id: 2, img: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=400&q=80', title: 'Oceanfront Glass House', distance: '2.5 km away', price: '₹52,000' },
+    { id: 3, img: 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=400&q=80', title: 'Seaside Modern Oasis', distance: '0.8 km away', price: '₹41,200' },
+    { id: 4, img: 'https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=400&q=80', title: 'Cliffside Estate', distance: '3.1 km away', price: '₹55,000' },
+    { id: 5, img: 'https://images.unsplash.com/photo-1576941089067-2de3c901e126?auto=format&fit=crop&w=400&q=80', title: 'Beachfront Bungalow', distance: '1.5 km away', price: '₹32,500' },
   ];
 
   return (
@@ -294,11 +294,8 @@ export default function PropertyLowerDetails({ listing }) {
               <li>Checkout before 11:00 a.m.</li>
               <li>Maximum 10 guests</li>
             </ul>
-            <button type="button" className="show-more-btn">
-              <span>Show more</span>
-              <svg viewBox="0 0 18 18" aria-hidden="true" className="chevron-icon">
-                <path d="m4.29 6.29 4.29 4.3 4.29-4.3a1 1 0 1 1 1.42 1.42l-5 5a1 1 0 0 1-1.42 0l-5-5a1 1 0 0 1 1.42-1.42z" fill="currentColor" />
-              </svg>
+            <button type="button" className="things-learn-more-btn">
+              Learn more
             </button>
           </div>
           <div className="things-card">
@@ -315,11 +312,8 @@ export default function PropertyLowerDetails({ listing }) {
               <li>Smoke alarm installed</li>
               <li>Property includes steps</li>
             </ul>
-            <button type="button" className="show-more-btn">
-              <span>Show more</span>
-              <svg viewBox="0 0 18 18" aria-hidden="true" className="chevron-icon">
-                <path d="m4.29 6.29 4.29 4.3 4.29-4.3a1 1 0 1 1 1.42 1.42l-5 5a1 1 0 0 1-1.42 0l-5-5a1 1 0 0 1 1.42-1.42z" fill="currentColor" />
-              </svg>
+            <button type="button" className="things-learn-more-btn">
+              Learn more
             </button>
           </div>
           <div className="things-card">
@@ -335,11 +329,8 @@ export default function PropertyLowerDetails({ listing }) {
               <li>Free cancellation for 48 hours.</li>
               <li>Review the host's full cancellation policy which applies even if you cancel for illness or disruptions caused by COVID-19.</li>
             </ul>
-            <button type="button" className="show-more-btn">
-              <span>Show more</span>
-              <svg viewBox="0 0 18 18" aria-hidden="true" className="chevron-icon">
-                <path d="m4.29 6.29 4.29 4.3 4.29-4.3a1 1 0 1 1 1.42 1.42l-5 5a1 1 0 0 1-1.42 0l-5-5a1 1 0 0 1 1.42-1.42z" fill="currentColor" />
-              </svg>
+            <button type="button" className="things-learn-more-btn">
+              Learn more
             </button>
           </div>
         </div>

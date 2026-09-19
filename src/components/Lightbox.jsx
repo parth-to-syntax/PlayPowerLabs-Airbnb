@@ -48,31 +48,35 @@ export default function Lightbox({ photos, currentIndex, onClose, onNavigate }) 
     >
       {/* Lightbox Top Header Bar */}
       <header className="lightbox-header">
-        <button
-          type="button"
-          ref={closeBtnRef}
-          className="lightbox-close-btn"
-          onClick={onClose}
-          aria-label="Close photo viewer"
-        >
-          <svg viewBox="0 0 32 32" className="close-icon" aria-hidden="true">
-            <path d="M20 28 8 16 20 4" stroke="currentColor" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </button>
-
-        <div className="lightbox-title">
-          Photo tour
-        </div>
-
-        <div className="lightbox-header-actions">
-          <button type="button" className="lightbox-icon-btn" aria-label="Share photo">
-            <svg viewBox="0 0 32 32" className="lightbox-svg-icon" aria-hidden="true">
-              <path d="M27 18v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-9M16 3v18M9 10l7-7 7 7" stroke="currentColor" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <div className="lightbox-header-left">
+          <button
+            type="button"
+            className="lightbox-icon-btn grid-icon-btn"
+            onClick={onClose}
+            aria-label="Show all photos"
+          >
+            <svg viewBox="0 0 16 16" className="lightbox-svg-icon" aria-hidden="true" fill="currentColor">
+              <path fillRule="evenodd" d="M3 11.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-10-5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-10-5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z" />
             </svg>
           </button>
-          <button type="button" className="lightbox-icon-btn" aria-label="Save photo">
+        </div>
+
+        <div className="lightbox-title">
+          {currentPhoto.caption || currentPhoto.category || 'Photo tour'}
+        </div>
+
+        <div className="lightbox-header-right">
+          <span className="lightbox-count">{currentIndex + 1} of {totalPhotos}</span>
+          
+          <button
+            type="button"
+            ref={closeBtnRef}
+            className="lightbox-icon-btn"
+            onClick={onClose}
+            aria-label="Close photo viewer"
+          >
             <svg viewBox="0 0 32 32" className="lightbox-svg-icon" aria-hidden="true">
-              <path d="M16 28c7-4.73 14-10 14-17a6.98 6.98 0 0 0-7-7c-1.8 0-3.58.83-4.84 2.18C16.9 4.83 15.12 4 13.32 4A6.98 6.98 0 0 0 6.32 11c0 7 7 12.27 14 17z" stroke="currentColor" strokeWidth="2.5" fill="none" />
+              <path d="M24 8l-16 16M8 8l16 16" stroke="currentColor" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </button>
         </div>
@@ -100,9 +104,6 @@ export default function Lightbox({ photos, currentIndex, onClose, onNavigate }) 
             alt={currentPhoto.alt || `Photo ${currentIndex + 1}`}
             className="lightbox-active-img"
           />
-          {currentPhoto.caption && (
-            <p className="lightbox-image-caption">{currentPhoto.caption}</p>
-          )}
         </div>
 
         {/* Next Button */}
@@ -117,23 +118,6 @@ export default function Lightbox({ photos, currentIndex, onClose, onNavigate }) 
           </svg>
         </button>
       </main>
-
-      {/* Bottom Thumbnail Strip (111.5px × 105px thumbnail preview requirement) */}
-      <footer className="lightbox-thumbnail-bar" aria-label="Photo thumbnails">
-        <div className="thumbnail-strip">
-          {photos.map((photo, idx) => (
-            <button
-              key={photo.id || idx}
-              type="button"
-              className={`thumbnail-item-btn ${idx === currentIndex ? 'active' : ''}`}
-              onClick={() => onNavigate(idx)}
-              aria-label={`Go to photo ${idx + 1}`}
-            >
-              <img src={photo.url} alt={photo.alt} className="strip-thumb-img" />
-            </button>
-          ))}
-        </div>
-      </footer>
     </div>
   );
 }

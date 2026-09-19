@@ -85,7 +85,7 @@ export default function StickySubNav({ pricing, rating, reviewCount, onReserve }
         {/* Right CTA summary */}
         <div className="subnav-booking-info">
           <div className="subnav-price-rating">
-            <span className="subnav-price"><strong>₹{pricing?.perNight || 450}</strong> <span className="subnav-night">night</span></span>
+            <span className="subnav-price"><strong>₹{(pricing?.perNight || 450).toLocaleString('en-IN')}</strong> <span className="subnav-night">night</span></span>
             <span className="subnav-rating">★ {rating.toFixed(2)} ({reviewCount})</span>
           </div>
           <button

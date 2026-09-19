@@ -7,8 +7,8 @@ export const listingData = {
   reviewCount: 128,
   isSuperhost: true,
   host: {
-    name: "Sarah Jenkins",
-    avatar: "/images/host.jpg",
+    name: "Parth Srivastava",
+    avatar: "/images/Parth.png",
     joinedDate: "March 2018",
     superhost: true,
     responseRate: "100%",
@@ -22,10 +22,10 @@ export const listingData = {
     baths: 2.5
   },
   pricing: {
-    perNight: 450,
+    perNight: 45000,
     currency: "₹",
-    cleaningFee: 150,
-    serviceFee: 85,
+    cleaningFee: 1500,
+    serviceFee: 850,
     taxRate: 0.12
   },
   highlights: [
@@ -158,7 +158,7 @@ export const listingData = {
       avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80",
       date: "October 2025",
       rating: 5,
-      content: "This home is beyond incredible! The sunsets from the deck were unforgettable, and Sarah was an exceptionally thoughtful host. We will definitely be back!"
+      content: "This home is beyond incredible! The sunsets from the deck were unforgettable, and Parth was an exceptionally thoughtful host. We will definitely be back!"
     },
     {
       id: "r2",

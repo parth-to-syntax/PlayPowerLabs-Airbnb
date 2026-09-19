@@ -35,7 +35,7 @@ export default function BookingCard({ pricing, rating, reviewCount, onReserve })
         {/* Price Header */}
         <div className="booking-card-header">
           <div className="price-display">
-            <span className="price-amount">₹{pricing?.perNight || 450}</span>
+            <span className="price-amount">₹{(pricing?.perNight || 450).toLocaleString('en-IN')}</span>
             <span className="price-unit"> night</span>
           </div>
           <div className="booking-rating-info">
