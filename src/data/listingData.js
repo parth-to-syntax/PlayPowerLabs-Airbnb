@@ -8,7 +8,7 @@ export const listingData = {
   isSuperhost: true,
   host: {
     name: "Parth Srivastava",
-    avatar: "/images/Parth.png",
+    avatar: "/images/parth.png",
     joinedDate: "March 2018",
     superhost: true,
     responseRate: "100%",
